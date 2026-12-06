@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f6f5f0">
+  <title>Уточнение планировщика — анкета</title>
+  <style>
+    :root { color-scheme: light; --ink:#242820; --muted:#6d7268; --line:#dedfd6; --paper:#fffefa; --bg:#f4f3ed; --accent:#42634f; --soft:#eaf0e9; }
+    * { box-sizing:border-box; }
+    body { margin:0; background:var(--bg); color:var(--ink); font:16px/1.55 system-ui,-apple-system,"Segoe UI",sans-serif; }
+    main { width:min(820px,100% - 32px); margin:48px auto 100px; }
+    header { margin-bottom:28px; }
+    .eyebrow { color:var(--accent); font-size:.78rem; font-weight:750; letter-spacing:.11em; text-transform:uppercase; }
+    h1 { margin:.35rem 0 .6rem; font-size:clamp(2rem,6vw,3rem); line-height:1.08; letter-spacing:-.04em; }
+    header p { max-width:650px; color:var(--muted); margin:0; }
+    .note { margin-top:18px; padding:13px 16px; border-radius:12px; background:var(--soft); color:#34463a; font-size:.94rem; }
+    form { display:grid; gap:14px; }
+    fieldset { min-width:0; margin:0; padding:21px 22px 19px; border:1px solid var(--line); border-radius:16px; background:var(--paper); }
+    legend { max-width:100%; padding:0 6px; font-size:1.08rem; font-weight:700; }
+    .options { display:grid; gap:9px; margin:6px 0 16px; }
+    .option { display:flex; gap:10px; align-items:flex-start; cursor:pointer; }
+    .option input { flex:0 0 auto; margin:5px 0 0; accent-color:var(--accent); }
+    .recommended { display:inline-block; margin-left:5px; padding:0 7px; border-radius:999px; background:var(--soft); color:#36543f; font-size:.75rem; font-weight:700; white-space:nowrap; }
+    .comment-label { display:block; margin-bottom:5px; color:var(--muted); font-size:.88rem; font-weight:600; }
+    textarea { display:block; width:100%; min-height:62px; resize:vertical; border:1px solid var(--line); border-radius:9px; padding:10px 12px; color:var(--ink); background:#fff; font:inherit; }
+    textarea:focus, button:focus-visible { outline:3px solid #a9c7ae; outline-offset:2px; }
+    .actions { position:sticky; bottom:0; margin:18px -8px 0; padding:15px 8px; background:linear-gradient(transparent,var(--bg) 20%); }
+    button { width:100%; min-height:52px; border:0; border-radius:12px; background:var(--accent); color:white; font:700 1rem system-ui,sans-serif; cursor:pointer; }
+    button:hover { background:#344f3e; }
+    #status { min-height:1.5em; margin:8px 0 0; text-align:center; color:var(--muted); font-size:.9rem; }
+    @media(max-width:520px) { main { width:calc(100% - 22px); margin-top:28px; } fieldset { padding:17px 15px; } }
+  </style>
+</head>
+<body>
+  <main>
+    <header>
+      <div class="eyebrow">Планировщик · уточнение требований</div>
+      <h1>Как должен работать планировщик?</h1>
+      <p>Я понял задачу так: нужен простой веб-планировщик из <b>index.html</b>, <b>style.css</b> и <b>script.js</b>. На основном экране выбранный день показан крупно, а план на неделю виден рядом для контекста. Задачи и планы хранятся в браузере, без сервера. Сам планировщик пока не создаю — сначала уточняю детали.</p>
+      <div class="note">Выберите по одному варианту в каждом вопросе и при желании добавьте комментарий. Ответы сохраняются в этом браузере автоматически. В конце нажмите кнопку и вставьте скопированный текст в чат.</div>
+    </header>
+
+    <form id="survey" autocomplete="off">
+      <fieldset data-key="week_start"><legend>1. С какого дня начинается неделя?</legend><div class="options">
+        <label class="option"><input type="radio" name="week_start" value="С понедельника"><span>С понедельника <span class="recommended">советую</span></span></label>
+        <label class="option"><input type="radio" name="week_start" value="С воскресенья"><span>С воскресенья</span></label>
+        <label class="option"><input type="radio" name="week_start" value="Настраивается"><span>Настраивается в самом планировщике</span></label>
+      </div><label class="comment-label" for="c-week_start">Комментарий</label><textarea id="c-week_start" data-comment="week_start" placeholder="Например: рабочая неделя начинается в субботу"></textarea></fieldset>
+
+      <fieldset data-key="week_view"><legend>2. Как показывать недельный план рядом с выбранным днём?</legend><div class="options">
+        <label class="option"><input type="radio" name="week_view" value="Компактная полоса из 7 дней с короткими списками задач"><span>Компактная полоса из 7 дней с короткими списками задач <span class="recommended">советую</span></span></label>
+        <label class="option"><input type="radio" name="week_view" value="Семь колонок, по одной на каждый день"><span>Семь колонок, по одной на каждый день</span></label>
+        <label class="option"><input type="radio" name="week_view" value="Список дней недели друг под другом"><span>Список дней недели друг под другом</span></label>
+      </div><label class="comment-label" for="c-week_view">Комментарий</label><textarea id="c-week_view" data-comment="week_view" placeholder="Если важно, опишите расположение или размер"></textarea></fieldset>
+
+      <fieldset data-key="day_tasks"><legend>3. Как лучше расположить задачи выбранного дня?</legend><div class="options">
+        <label class="option"><input type="radio" name="day_tasks" value="Крупный список карточек без времени"><span>Крупный список карточек без времени <span class="recommended">советую</span></span></label>
+        <label class="option"><input type="radio" name="day_tasks" value="Расписание по часам"><span>Расписание по часам</span></label>
+        <label class="option"><input type="radio" name="day_tasks" value="Список, который можно делить на утро, день и вечер"><span>Список, который можно делить на утро, день и вечер</span></label>
+      </div><label class="comment-label" for="c-day_tasks">Комментарий</label><textarea id="c-day_tasks" data-comment="day_tasks" placeholder="Например: нужно видеть время начала задачи"></textarea></fieldset>
+
+      <fieldset data-key="task_fields"><legend>4. Какие сведения нужны у каждой задачи?</legend><div class="options">
+        <label class="option"><input type="radio" name="task_fields" value="Название и отметка выполнения"><span>Название и отметка выполнения <span class="recommended">советую</span></span></label>
+        <label class="option"><input type="radio" name="task_fields" value="Название, время и отметка выполнения"><span>Название, время и отметка выполнения</span></label>
+        <label class="option"><input type="radio" name="task_fields" value="Название, время, заметка и отметка выполнения"><span>Название, время, заметка и отметка выполнения</span></label>
+      </div><label class="comment-label" for="c-task_fields">Комментарий</label><textarea id="c-task_fields" data-comment="task_fields" placeholder="Укажите другие полезные поля, если нужны"></textarea></fieldset>
+
+      <fieldset data-key="task_done"><legend>5. Как отмечать выполненные задачи?</legend><div class="options">
+        <label class="option"><input type="radio" name="task_done" value="Галочкой, оставляя задачу в списке"><span>Галочкой, оставляя задачу в списке <span class="recommended">советую</span></span></label>
+        <label class="option"><input type="radio" name="task_done" value="Переносить в отдельный список выполненных"><span>Переносить в отдельный список выполненных</span></label>
+        <label class="option"><input type="radio" name="task_done" value="Убирать из списка"><span>Убирать из списка</span></label>
+      </div><label class="comment-label" for="c-task_done">Комментарий</label><textarea id="c-task_done" data-comment="task_done" placeholder="Например: выполненные задачи скрывать в конце дня"></textarea></fieldset>
+
+      <fieldset data-key="navigation"><legend>6. Как переключаться между днями и неделями?</legend><div class="options">
+        <label class="option"><input type="radio" name="navigation" value="Кнопками назад/вперёд и переходом к сегодняшнему дню"><span>Кнопками назад/вперёд и переходом к сегодняшнему дню <span class="recommended">советую</span></span></label>
+        <label class="option"><input type="radio" name="navigation" value="Календарём для выбора даты"><span>Календарём для выбора даты</span></label>
+        <label class="option"><input type="radio" name="navigation" value="И кнопками, и календарём"><span>И кнопками, и календарём</span></label>
+      </div><label class="comment-label" for="c-navigation">Комментарий</label><textarea id="c-navigation" data-comment="navigation" placeholder="Опишите желаемый способ, если его нет среди вариантов"></textarea></fieldset>
+
+      <fieldset data-key="recurring"><legend>7. Нужны ли повторяющиеся задачи?</legend><div class="options">
+        <label class="option"><input type="radio" name="recurring" value="Да, например ежедневно или по выбранным дням недели"><span>Да, например ежедневно или по выбранным дням недели <span class="recommended">советую</span></span></label>
+        <label class="option"><input type="radio" name="recurring" value="Нет, каждая задача создаётся отдельно"><span>Нет, каждая задача создаётся отдельно</span></label>
+        <label class="option"><input type="radio" name="recurring" value="Пока не уверен"><span>Пока не уверен</span></label>
+      </div><label class="comment-label" for="c-recurring">Комментарий</label><textarea id="c-recurring" data-comment="recurring" placeholder="Например: повторять только в будни"></textarea></fieldset>
+
+      <fieldset data-key="editing"><legend>8. Как менять порядок задач?</legend><div class="options">
+        <label class="option"><input type="radio" name="editing" value="Перетаскиванием мышью или пальцем"><span>Перетаскиванием мышью или пальцем <span class="recommended">советую</span></span></label>
+        <label class="option"><input type="radio" name="editing" value="Кнопками вверх/вниз"><span>Кнопками вверх/вниз</span></label>
+        <label class="option"><input type="radio" name="editing" value="Порядок не важен"><span>Порядок не важен</span></label>
+      </div><label class="comment-label" for="c-editing">Комментарий</label><textarea id="c-editing" data-comment="editing" placeholder="Можно указать дополнительные пожелания к редактированию"></textarea></fieldset>
+
+      <fieldset data-key="delete"><legend>9. Что делать с задачей, которая больше не нужна?</legend><div class="options">
+        <label class="option"><input type="radio" name="delete" value="Удалять после подтверждения"><span>Удалять после подтверждения <span class="recommended">советую</span></span></label>
+        <label class="option"><input type="radio" name="delete" value="Удалять сразу по кнопке"><span>Удалять сразу по кнопке</span></label>
+        <label class="option"><input type="radio" name="delete" value="Архивировать, сохраняя историю"><span>Архивировать, сохраняя историю</span></label>
+      </div><label class="comment-label" for="c-delete">Комментарий</label><textarea id="c-delete" data-comment="delete" placeholder="Например: подтверждать только удаление целого списка"></textarea></fieldset>
+
+      <fieldset data-key="appearance"><legend>10. Какое оформление вам ближе?</legend><div class="options">
+        <label class="option"><input type="radio" name="appearance" value="Светлое, спокойное, с простыми карточками"><span>Светлое, спокойное, с простыми карточками <span class="recommended">советую</span></span></label>
+        <label class="option"><input type="radio" name="appearance" value="Тёмное"><span>Тёмное</span></label>
+        <label class="option"><input type="radio" name="appearance" value="Переключатель светлой и тёмной темы"><span>Переключатель светлой и тёмной темы</span></label>
+      </div><label class="comment-label" for="c-appearance">Комментарий</label><textarea id="c-appearance" data-comment="appearance" placeholder="Опишите цвета или пример оформления, если есть"></textarea></fieldset>
+
+      <fieldset data-key="device"><legend>11. На каких устройствах планируете пользоваться?</legend><div class="options">
+        <label class="option"><input type="radio" name="device" value="На компьютере и телефоне"><span>На компьютере и телефоне <span class="recommended">советую</span></span></label>
+        <label class="option"><input type="radio" name="device" value="В основном на компьютере"><span>В основном на компьютере</span></label>
+        <label class="option"><input type="radio" name="device" value="В основном на телефоне"><span>В основном на телефоне</span></label>
+      </div><label class="comment-label" for="c-device">Комментарий</label><textarea id="c-device" data-comment="device" placeholder="Например: часто открываю на узком экране"></textarea></fieldset>
+
+      <fieldset data-key="data"><legend>12. Нужен ли перенос данных между браузерами или устройствами?</legend><div class="options">
+        <label class="option"><input type="radio" name="data" value="Нет, достаточно хранения в этом браузере"><span>Нет, достаточно хранения в этом браузере <span class="recommended">советую</span></span></label>
+        <label class="option"><input type="radio" name="data" value="Да, нужен экспорт и импорт файла"><span>Да, нужен экспорт и импорт файла</span></label>
+        <label class="option"><input type="radio" name="data" value="Пока не уверен"><span>Пока не уверен</span></label>
+      </div><label class="comment-label" for="c-data">Комментарий</label><textarea id="c-data" data-comment="data" placeholder="Например: хочу делать резервную копию JSON-файлом"></textarea></fieldset>
+
+      <div class="actions"><button type="button" id="copy">Я ответил на всё</button><p id="status" role="status" aria-live="polite"></p></div>
+    </form>
+  </main>
+  <script>
+    (() => {
+      const storageKey = 'planner-anketa-answers-v1';
+      const form = document.getElementById('survey');
+      const status = document.getElementById('status');
+      let saved = {};
+      try { saved = JSON.parse(localStorage.getItem(storageKey) || '{}'); } catch { saved = {}; }
+      for (const [name, value] of Object.entries(saved)) {
+        if (name.endsWith('__comment')) {
+          const box = form.querySelector(`[data-comment="${CSS.escape(name.slice(0, -9))}"]`);
+          if (box) box.value = value;
+        } else {
+          const radio = [...form.querySelectorAll(`input[name="${CSS.escape(name)}"]`)].find(item => item.value === value);
+          if (radio) radio.checked = true;
+        }
+      }
+      function persist() {
+        const values = {};
+        form.querySelectorAll('fieldset[data-key]').forEach(section => {
+          const key = section.dataset.key;
+          const selected = section.querySelector('input[type="radio"]:checked');
+          const comment = section.querySelector('[data-comment]');
+          if (selected) values[key] = selected.value;
+          if (comment?.value.trim()) values[key + '__comment'] = comment.value.trim();
+        });
+        try { localStorage.setItem(storageKey, JSON.stringify(values)); status.textContent = 'Ответы сохранены в этом браузере.'; }
+        catch { status.textContent = 'Не удалось сохранить ответы. Проверьте настройки хранения браузера.'; }
+      }
+      form.addEventListener('change', persist);
+      form.addEventListener('input', event => { if (event.target.matches('textarea')) persist(); });
+      document.getElementById('copy').addEventListener('click', async () => {
+        persist();
+        const lines = ['Ответы на анкету планировщика'];
+        form.querySelectorAll('fieldset[data-key]').forEach((section, index) => {
+          const title = section.querySelector('legend').textContent.trim().replace(/^\d+\.\s*/, '');
+          const selected = section.querySelector('input[type="radio"]:checked');
+          const comment = section.querySelector('[data-comment]')?.value.trim();
+          lines.push(`${index + 1}. ${title}`, `Ответ: ${selected ? selected.value : 'Не выбрано'}`);
+          if (comment) lines.push(`Комментарий: ${comment}`);
+        });
+        const result = lines.join('\n');
+        try {
+          await navigator.clipboard.writeText(result);
+          status.textContent = 'Ответы скопированы. Вставьте их в чат.';
+        } catch {
+          const helper = document.createElement('textarea');
+          helper.value = result; helper.style.position = 'fixed'; helper.style.opacity = '0';
+          document.body.appendChild(helper); helper.select();
+          const copied = document.execCommand('copy'); helper.remove();
+          status.textContent = copied ? 'Ответы скопированы. Вставьте их в чат.' : 'Автокопирование недоступно. Разрешите копирование или откройте страницу через localhost.';
+        }
+      });
+    })();
+  </script>
+</body>
+</html>
+
