@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f4f6f1">
+  <title>План на неделю</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <main class="app-shell">
+    <header class="topbar">
+      <a class="brand" href="index.html" aria-label="Планировщик, на сегодня">
+        <span class="brand-mark" aria-hidden="true">✳</span>
+        <span>тихий план</span>
+      </a>
+      <button class="today-button" id="today-button" type="button">Сегодня</button>
+    </header>
+
+    <section class="intro" aria-labelledby="page-title">
+      <p class="eyebrow" id="today-label"></p>
+      <h1 id="page-title">Неделя в своём ритме</h1>
+      <p class="intro-copy">Небольшой план на каждый день — без спешки.</p>
+    </section>
+
+    <div class="planner-layout">
+      <section class="week-panel panel" aria-label="Неделя">
+        <div class="week-heading">
+          <div>
+            <p class="eyebrow">ВАША НЕДЕЛЯ</p>
+            <h2 id="week-label"></h2>
+          </div>
+          <div class="week-controls">
+            <button type="button" class="icon-button" id="previous-week" aria-label="Предыдущая неделя" title="Предыдущая неделя">‹</button>
+            <button type="button" class="icon-button" id="next-week" aria-label="Следующая неделя" title="Следующая неделя">›</button>
+          </div>
+        </div>
+        <nav class="week-strip" id="week-strip" aria-label="Выбрать день недели"></nav>
+        <p class="week-note">Выберите день, чтобы посмотреть план</p>
+      </section>
+
+      <section class="day-panel panel" aria-labelledby="selected-date">
+        <div class="day-heading">
+          <div>
+            <p class="eyebrow">ПЛАН НА ДЕНЬ</p>
+            <h2 id="selected-date"></h2>
+          </div>
+          <span class="sun-mark" aria-hidden="true">☼</span>
+        </div>
+        <section class="overdue-panel" id="overdue-panel" aria-labelledby="overdue-heading" hidden>
+          <h3 id="overdue-heading">Незавершённые дела из прошлых дней</h3>
+          <div class="overdue-list" id="overdue-list" aria-live="polite"></div>
+        </section>
+        <div class="empty-state" id="empty-state">
+          <div class="empty-illustration" aria-hidden="true"><span>✿</span></div>
+          <h3>Здесь пока свободно</h3>
+          <p>Оставьте дню немного пространства или добавьте первое дело.</p>
+          <button type="button" class="add-button" id="add-task">＋ Добавить задачу</button>
+        </div>
+        <div class="task-list" id="task-list" aria-live="polite"></div>
+        <form class="task-form" id="task-form">
+          <label for="task-title">Новая задача</label>
+          <div class="form-row">
+            <input id="task-title" name="title" type="text" maxlength="160" placeholder="Например, позвонить маме" required>
+            <select id="task-repeat" name="repeat" aria-label="Повторение">
+              <option value="once">Один раз</option>
+              <option value="daily">Каждый день</option>
+              <option value="weekly">Выбранные дни недели</option>
+            </select>
+            <button type="submit" class="add-button form-submit">Добавить</button>
+          </div>
+          <fieldset id="weekday-options" class="weekday-options" hidden>
+            <legend>Повторять по дням</legend>
+            <div class="weekday-choices">
+              <label><input type="checkbox" name="weekdays" value="1"><span>Пн</span></label>
+              <label><input type="checkbox" name="weekdays" value="2"><span>Вт</span></label>
+              <label><input type="checkbox" name="weekdays" value="3"><span>Ср</span></label>
+              <label><input type="checkbox" name="weekdays" value="4"><span>Чт</span></label>
+              <label><input type="checkbox" name="weekdays" value="5"><span>Пт</span></label>
+              <label><input type="checkbox" name="weekdays" value="6"><span>Сб</span></label>
+              <label><input type="checkbox" name="weekdays" value="7"><span>Вс</span></label>
+            </div>
+          </fieldset>
+          <p class="form-status" id="form-status" role="status" aria-live="polite"></p>
+        </form>
+      </section>
+    </div>
+    <footer>Один день за раз <span aria-hidden="true">·</span> ваш план остаётся у вас</footer>
+  </main>
+  <dialog class="edit-dialog" id="edit-dialog" aria-labelledby="edit-heading">
+    <form id="edit-form" method="dialog">
+      <h2 id="edit-heading">Изменить задачу</h2>
+      <label for="edit-title">Название</label>
+      <input id="edit-title" name="title" type="text" maxlength="160" required>
+      <label for="edit-date">Дата задачи</label>
+      <input id="edit-date" name="date" type="date" required>
+      <input id="edit-task-id" name="taskId" type="hidden">
+      <input id="edit-source-date" name="sourceDate" type="hidden">
+      <input id="edit-moved-from" name="movedFrom" type="hidden">
+      <p class="form-status" id="edit-status" role="status" aria-live="polite"></p>
+      <div class="dialog-actions">
+        <button type="button" class="cancel-button" id="cancel-edit">Отмена</button>
+        <button type="submit" class="add-button">Сохранить</button>
+      </div>
+    </form>
+  </dialog>
+</body>
+</html>
+
